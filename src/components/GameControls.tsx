@@ -12,7 +12,9 @@ export const GameControls: React.FC<GameControlsProps> = ({
   onStep,
   interventionRule,
   onRuleChange,
-  episode
+  episode,
+  speed = 500,
+  onSpeedChange
 }) => {
   // Intervention rule options
   const interventionRules: { value: InterventionRule; label: string; description: string }[] = [
@@ -151,6 +153,33 @@ export const GameControls: React.FC<GameControlsProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Speed control section */}
+      {onSpeedChange && (
+        <div className="control-section">
+          <h3>Agent Speed</h3>
+          <div className="speed-control">
+            <label htmlFor="speed-slider">
+              Delay: <strong>{speed}ms</strong>
+            </label>
+            <input
+              id="speed-slider"
+              type="range"
+              min="50"
+              max="2000"
+              step="50"
+              value={speed}
+              onChange={(e) => onSpeedChange(Number(e.target.value))}
+              className="speed-slider"
+              title={`Adjust agent speed (${speed}ms)`}
+            />
+            <div className="speed-labels">
+              <span>Faster (50ms)</span>
+              <span>Slower (2000ms)</span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Intervention rule selection area */}
       <div className="control-section">

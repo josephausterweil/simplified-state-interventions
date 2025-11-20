@@ -19,7 +19,7 @@ interface TrainingPageProps {
 export const TrainingPage: React.FC<TrainingPageProps> = ({ onPhaseChange }) => {
   // ==================== State Definitions ====================
   // Game configuration
-  const [gameConfig] = useState(() => ({
+  const [gameConfig, setGameConfig] = useState(() => ({
     ...DEFAULT_GAME_CONFIG,
     mapDesc: MAP_CONFIGS.LINEAR_1x16
   }));
@@ -132,6 +132,14 @@ export const TrainingPage: React.FC<TrainingPageProps> = ({ onPhaseChange }) => 
   }, [trainingStartTime, gameStatus.isRunning]);
 
   // ==================== Business Logic Functions ====================
+  // Handle speed change
+  const handleSpeedChange = useCallback((newSpeed: number) => {
+    setGameConfig(prev => ({
+      ...prev,
+      agentStepDelay: newSpeed
+    }));
+  }, []);
+
   // Start game handler - record start time
   const handleStartGame = useCallback(() => {
     if (!trainingStartTime) {
@@ -278,6 +286,8 @@ export const TrainingPage: React.FC<TrainingPageProps> = ({ onPhaseChange }) => 
             interventionRule={interventionRule}
             onRuleChange={setInterventionRule}
             episode={gameStats.episode}
+            speed={gameConfig.agentStepDelay}
+            onSpeedChange={handleSpeedChange}
           />
         </div>
       </div>

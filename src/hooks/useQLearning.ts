@@ -104,16 +104,21 @@ export const useQLearning = ({
     const { nrow, ncol } = learningParams;
     const row = Math.floor(state / ncol);
     const col = state % ncol;
-    
+
     const availableActions: Action[] = [];
-    
-    // 🎯 KEY CHANGE: Use actual map dimensions from learningParams
-    // Check if each direction is available (not out of bounds)
-    if (col > 0) availableActions.push(0); // Left
-    if (row < nrow - 1) availableActions.push(1); // Down
-    if (col < ncol - 1) availableActions.push(2); // Right
-    if (row > 0) availableActions.push(3); // Up
-    
+
+    // For 1-D grids (nrow === 1), only allow left and right
+    if (nrow === 1) {
+      if (col > 0) availableActions.push(0); // Left
+      if (col < ncol - 1) availableActions.push(2); // Right
+    } else {
+      // For 2-D grids, check all directions
+      if (col > 0) availableActions.push(0); // Left
+      if (row < nrow - 1) availableActions.push(1); // Down
+      if (col < ncol - 1) availableActions.push(2); // Right
+      if (row > 0) availableActions.push(3); // Up
+    }
+
     return availableActions;
   }, [learningParams]); 
 

@@ -207,10 +207,10 @@ export const useGameEngine = ({
    * Single step execution
    */
   const stepGame = useCallback(() => {
-    const currentAgentState = agentStateRef.current; 
-    const currentGameStatus = gameStatusRef.current; 
-    const currentGameStats = gameStatsRef.current;   
-    
+    const currentAgentState = agentStateRef.current;
+    const currentGameStatus = gameStatusRef.current;
+    const currentGameStats = gameStatsRef.current;
+
     if (currentAgentState.isDone) return;
 
     const currentState = currentAgentState.currentState;
@@ -220,14 +220,32 @@ export const useGameEngine = ({
       console.error(`Invalid state: ${currentState}`);
       return;
     }
-    
-    const possibleActions = [0, 1, 2, 3];
-    const action = chooseAction 
-      ? chooseAction(currentState) 
-      : Math.floor(Math.random() * 4) as Action;
-    
+
     const ncol = config.mapDesc[0].length;
     const nrow = config.mapDesc.length;
+    const row = Math.floor(currentState / ncol);
+    const col = currentState % ncol;
+
+    // Determine available actions based on grid dimensions and position
+    const possibleActions: Action[] = [];
+
+    // For 1-D grids (nrow === 1), only allow left and right
+    if (nrow === 1) {
+      if (col > 0) possibleActions.push(0); // Left
+      if (col < ncol - 1) possibleActions.push(2); // Right
+    } else {
+      // For 2-D grids, allow all valid directions
+      if (col > 0) possibleActions.push(0); // Left
+      if (row < nrow - 1) possibleActions.push(1); // Down
+      if (col < ncol - 1) possibleActions.push(2); // Right
+      if (row > 0) possibleActions.push(3); // Up
+    }
+
+    // Choose action: use provided function or random from available actions
+    const action = chooseAction
+      ? chooseAction(currentState)
+      : possibleActions[Math.floor(Math.random() * possibleActions.length)] as Action;
+
     let newState = currentState;
 
     switch (action) {

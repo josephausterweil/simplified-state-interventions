@@ -150,6 +150,8 @@ export interface GameControlsProps {
   interventionRule: InterventionRule;
   onRuleChange: (rule: InterventionRule) => void;
   episode: number;
+  speed?: number; // Agent step delay in milliseconds
+  onSpeedChange?: (speed: number) => void;
 }
 
 export interface StatusPanelProps {
